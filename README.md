@@ -4,6 +4,7 @@ A full-stack portfolio prototype for monitoring public healthcare facilities, wo
 
 ## Deployment
 
+- Frontend (Render): https://healthinfra-web.onrender.com
 - Frontend (GitHub Pages): https://imranalam-123.github.io/-HealthInfra/
 - Backend (Render): https://healthinfra-api-prod.onrender.com
 - API health endpoint: https://healthinfra-api-prod.onrender.com/api/health
