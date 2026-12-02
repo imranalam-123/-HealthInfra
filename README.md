@@ -2,46 +2,94 @@
 
 A full-stack portfolio prototype for monitoring public healthcare facilities, workforce, inventory and district-level resource indicators.
 
-## Live deployment
+## Features
+- Dashboard with facility, bed, staff and inventory KPIs
+- Facility CRUD (create, view, update, delete)
+- Healthcare staff records
+- Medicine/equipment inventory with stock updates
+- Automatic low-stock and expiry alerts
+- District-wise analytics and CSV export
+- Responsive React interface
+- FastAPI REST backend with SQLAlchemy
+- SQLite by default; configurable for PostgreSQL
 
-- Frontend (GitHub Pages): https://imranalam-123.github.io/-HealthInfra/
-- Backend (Render): https://healthinfra-api-prod.onrender.com
-- API health endpoint: https://healthinfra-api-prod.onrender.com/api/health
-- Interactive API documentation: https://healthinfra-api-prod.onrender.com/docs
+## Tech stack
+React + Vite, FastAPI, SQLAlchemy, SQLite/PostgreSQL, Recharts, Lucide React.
 
-GitHub Actions builds and publishes the React frontend to GitHub Pages. The Vite configuration uses the project base path `/-HealthInfra/`, and the Pages workflow injects `VITE_API_URL` to point the browser app at the Render backend.
+## Run the project
 
-The Render FastAPI service reconstructs the committed base64 archive chunks during its build and installs `backend/requirements.txt`.
+### 1. Backend
+Open a terminal:
 
-## Technology
-
-React, Vite, Recharts, Lucide React, FastAPI, SQLAlchemy, Pydantic and SQLite (with configurable database URL).
-
-## Local development
-
-### Backend
 ```bash
 cd backend
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-### Frontend
+Backend runs at http://127.0.0.1:8000. API documentation: http://127.0.0.1:8000/docs
+
+### 2. Frontend
+Open a second terminal:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-For local frontend development, create `frontend/.env` from `.env.example` and set `VITE_API_URL=http://127.0.0.1:8000`.
+Open the local URL printed by Vite (normally http://localhost:5173).
 
-Use the dashboard's **Load demo data** button to populate synthetic example facilities, staff and inventory.
+### 3. Load sample data
+Click **Load demo data** in the app. The sample records are fictional and based on example facilities in Odisha. You can also call `POST http://127.0.0.1:8000/api/demo/seed`.
 
-## Important limitations
+## PostgreSQL configuration
+The backend reads `DATABASE_URL`. For PostgreSQL, set it to a SQLAlchemy-compatible URL, for example:
 
-This is an independent portfolio prototype, not an official NHSRC or government system. It is not intended for real patient records or clinical decisions. The Render service currently uses SQLite on an ephemeral filesystem, so stored data may reset on restart or redeploy. Use managed PostgreSQL with a compatible SQLAlchemy driver for persistent data.
+```bash
+# PowerShell
+$env:DATABASE_URL="postgresql+psycopg://user:password@localhost:5432/healthinfra"
 
-Before any real-world deployment, add verified authentication and role-based authorization, audit trails, backups, schema migrations, monitoring, secure secrets management, and a formal privacy/security review. Do not enter real patient data into this demonstration.
+# macOS/Linux
+export DATABASE_URL="postgresql+psycopg://user:password@localhost:5432/healthinfra"
+```
+
+Install a PostgreSQL driver such as `psycopg[binary]` when using PostgreSQL.
+
+## Project structure
+
+```text
+healthinfra/
+├── backend/
+│   ├── app/
+│   │   ├── database.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   └── schemas.py
+│   └── requirements.txt
+└── frontend/
+    ├── src/
+    │   ├── App.jsx
+    │   ├── main.jsx
+    │   └── style.css
+    ├── index.html
+    └── package.json
+```
+
+## API endpoints
+- `GET /api/dashboard`
+- `GET, POST /api/facilities`
+- `PUT, DELETE /api/facilities/{id}`
+- `GET, POST /api/staff`
+- `DELETE /api/staff/{id}`
+- `GET, POST /api/inventory`
+- `PATCH /api/inventory/{id}/stock`
+- `GET /api/alerts`
+- `GET /api/analytics/districts`
+- `POST /api/demo/seed`
+
+## Important limitations and next steps
+This is an interview/portfolio prototype, not an official NHSRC product. It does not connect to government systems and must not be used with real patient data. Before production, implement verified authentication and authorization, audit trails, input/rate limiting, secure secrets management, backups, HTTPS, automated tests, monitoring, and a formal privacy/security review. The current interface is a demo admin workspace and does not yet implement production login.
