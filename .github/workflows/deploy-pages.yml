@@ -29,10 +29,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Configure GitHub Pages
+      - name: Configure Pages metadata
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Install dependencies
         working-directory: frontend
