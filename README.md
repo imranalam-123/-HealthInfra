@@ -2,94 +2,46 @@
 
 A full-stack portfolio prototype for monitoring public healthcare facilities, workforce, inventory and district-level resource indicators.
 
-## Features
-- Dashboard with facility, bed, staff and inventory KPIs
-- Facility CRUD (create, view, update, delete)
-- Healthcare staff records
-- Medicine/equipment inventory with stock updates
-- Automatic low-stock and expiry alerts
-- District-wise analytics and CSV export
-- Responsive React interface
-- FastAPI REST backend with SQLAlchemy
-- SQLite by default; configurable for PostgreSQL
+## Deployment
 
-## Tech stack
-React + Vite, FastAPI, SQLAlchemy, SQLite/PostgreSQL, Recharts, Lucide React.
+- Frontend (GitHub Pages): https://imranalam-123.github.io/-HealthInfra/
+- Backend (Render): https://healthinfra-api-prod.onrender.com
+- API health endpoint: https://healthinfra-api-prod.onrender.com/api/health
+- Interactive API documentation: https://healthinfra-api-prod.onrender.com/docs
 
-## Run the project
+The React frontend is built with Vite and deployed through GitHub Actions. The Vite base path is `/-HealthInfra/`. The Pages workflow sets `VITE_API_URL` to the Render API URL.
 
-### 1. Backend
-Open a terminal:
+The FastAPI backend is deployed on Render. Its build reconstructs the project's source archive chunks stored in this repository, then installs `backend/requirements.txt`.
 
+## Local development
+
+### Backend
 ```bash
 cd backend
 python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Backend runs at http://127.0.0.1:8000. API documentation: http://127.0.0.1:8000/docs
-
-### 2. Frontend
-Open a second terminal:
-
+### Frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally http://localhost:5173).
+For local frontend development, create `frontend/.env` from `.env.example` and set `VITE_API_URL=http://127.0.0.1:8000`.
 
-### 3. Load sample data
-Click **Load demo data** in the app. The sample records are fictional and based on example facilities in Odisha. You can also call `POST http://127.0.0.1:8000/api/demo/seed`.
+Use the dashboard's **Load demo data** button to populate fictional facility, workforce and inventory records.
 
-## PostgreSQL configuration
-The backend reads `DATABASE_URL`. For PostgreSQL, set it to a SQLAlchemy-compatible URL, for example:
+## Technology
 
-```bash
-# PowerShell
-$env:DATABASE_URL="postgresql+psycopg://user:password@localhost:5432/healthinfra"
+React, Vite, Recharts, Lucide React, FastAPI, SQLAlchemy, Pydantic and SQLite (configurable with `DATABASE_URL`).
 
-# macOS/Linux
-export DATABASE_URL="postgresql+psycopg://user:password@localhost:5432/healthinfra"
-```
+## Important limitations
 
-Install a PostgreSQL driver such as `psycopg[binary]` when using PostgreSQL.
+This is an independent portfolio prototype, not an official NHSRC or government system. It is not intended for real patient records or clinical decisions. The current Render service uses SQLite on an ephemeral filesystem, so stored demo data may reset on restart or redeploy. Use managed PostgreSQL with a compatible SQLAlchemy driver for durable data.
 
-## Project structure
-
-```text
-healthinfra/
-├── backend/
-│   ├── app/
-│   │   ├── database.py
-│   │   ├── main.py
-│   │   ├── models.py
-│   │   └── schemas.py
-│   └── requirements.txt
-└── frontend/
-    ├── src/
-    │   ├── App.jsx
-    │   ├── main.jsx
-    │   └── style.css
-    ├── index.html
-    └── package.json
-```
-
-## API endpoints
-- `GET /api/dashboard`
-- `GET, POST /api/facilities`
-- `PUT, DELETE /api/facilities/{id}`
-- `GET, POST /api/staff`
-- `DELETE /api/staff/{id}`
-- `GET, POST /api/inventory`
-- `PATCH /api/inventory/{id}/stock`
-- `GET /api/alerts`
-- `GET /api/analytics/districts`
-- `POST /api/demo/seed`
-
-## Important limitations and next steps
-This is an interview/portfolio prototype, not an official NHSRC product. It does not connect to government systems and must not be used with real patient data. Before production, implement verified authentication and authorization, audit trails, input/rate limiting, secure secrets management, backups, HTTPS, automated tests, monitoring, and a formal privacy/security review. The current interface is a demo admin workspace and does not yet implement production login.
+Before real-world use, implement verified authentication and role-based access control, audit trails, backups, schema migrations, monitoring, secure secret management and a formal privacy/security review. Do not enter real patient data into this demonstration.
