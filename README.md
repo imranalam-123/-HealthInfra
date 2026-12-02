@@ -1,13 +1,24 @@
-# HealthInfra
+# HealthInfra — Public Healthcare Infrastructure & Resource Management Platform
 
-Public Healthcare Infrastructure & Resource Management Platform. A full-stack prototype for managing public healthcare facilities, staff, inventory, alerts and district analytics.
+A full-stack portfolio prototype for monitoring public healthcare facilities, workforce, inventory and district-level resource indicators.
 
-## Stack
-- Frontend: React, Vite, Recharts, Lucide
-- Backend: FastAPI, SQLAlchemy, Pydantic
-- Database: SQLite by default; PostgreSQL supported through `DATABASE_URL`
+## Live deployment
+
+- Frontend (GitHub Pages): https://imranalam-123.github.io/-HealthInfra/
+- Backend (Render): https://healthinfra-api-prod.onrender.com
+- API health endpoint: https://healthinfra-api-prod.onrender.com/api/health
+- Interactive API documentation: https://healthinfra-api-prod.onrender.com/docs
+
+GitHub Actions builds and publishes the React frontend to GitHub Pages. The Vite configuration uses the project base path `/-HealthInfra/`, and the Pages workflow injects `VITE_API_URL` to point the browser app at the Render backend.
+
+The Render FastAPI service reconstructs the committed base64 archive chunks during its build and installs `backend/requirements.txt`.
+
+## Technology
+
+React, Vite, Recharts, Lucide React, FastAPI, SQLAlchemy, Pydantic and SQLite (with configurable database URL).
 
 ## Local development
+
 ### Backend
 ```bash
 cd backend
@@ -17,7 +28,6 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
-API docs: http://127.0.0.1:8000/docs
 
 ### Frontend
 ```bash
@@ -26,11 +36,12 @@ npm install
 npm run dev
 ```
 
-## Demo data
-Use the dashboard's Load demo data action to populate synthetic sample facilities, staff and inventory. Do not enter real patient data.
+For local frontend development, create `frontend/.env` from `.env.example` and set `VITE_API_URL=http://127.0.0.1:8000`.
 
-## Deployment
-A Render Blueprint starting point is included in `render.yaml`. Review it before deploying. For durable production data, provision Render PostgreSQL and set `DATABASE_URL`; SQLite on an ephemeral service filesystem is not durable. Set `CORS_ORIGINS` to the frontend origin and `VITE_API_URL` to the deployed API URL.
+Use the dashboard's **Load demo data** button to populate synthetic example facilities, staff and inventory.
 
-## Scope
-This is an independent demonstration prototype, not an official NHSRC or government system. It is not intended for real patient records or clinical decisions. Production use requires authentication, authorization, security review, backups, migrations, audit controls and privacy/compliance review.
+## Important limitations
+
+This is an independent portfolio prototype, not an official NHSRC or government system. It is not intended for real patient records or clinical decisions. The Render service currently uses SQLite on an ephemeral filesystem, so stored data may reset on restart or redeploy. Use managed PostgreSQL with a compatible SQLAlchemy driver for persistent data.
+
+Before any real-world deployment, add verified authentication and role-based authorization, audit trails, backups, schema migrations, monitoring, secure secrets management, and a formal privacy/security review. Do not enter real patient data into this demonstration.
